@@ -10,7 +10,7 @@ $flash = getFlash();
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= isset($pageTitle) ? sanitize($pageTitle) . ' | ' : '' ?><?= SITE_NAME ?></title>
-    <meta name="description" content="<?= isset($pageDesc) ? sanitize($pageDesc) : 'Quán cà phê Aroma - Hương vị đích thực, không gian ấm cúng.' ?>">
+    <meta name="description" content="<?= isset($pageDesc) ? sanitize($pageDesc) : 'Coffee PHP - Hương vị đích thực, không gian ấm cúng.' ?>">
     <!-- Bootstrap 5 -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
     <!-- Bootstrap Icons -->

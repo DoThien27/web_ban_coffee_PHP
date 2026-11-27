@@ -1,4 +1,4 @@
-# ☕ Café Aroma — Website Bán Cà Phê (PHP & MySQL)
+# ☕ Coffee PHP — Website Bán Cà Phê (PHP & MySQL)
 
 Ứng dụng web thương mại điện tử bán cà phê, trà và bánh ngọt xây dựng bằng **PHP thuần + MySQL (PDO)** với giao diện hiện đại theo phong cách **Modern Artisanal Roastery**.
 
@@ -7,16 +7,16 @@
 ## 📸 Giao diện ứng dụng
 
 ### Trang chủ
-![Trang chủ Café Aroma](screenshots/home.png)
+![Trang chủ Coffee PHP](screenshots/home.png)
 
 ### Thực đơn & Bộ lọc sản phẩm
-![Thực đơn Café Aroma](screenshots/menu.png)
+![Thực đơn Coffee PHP](screenshots/menu.png)
 
 ### Chi tiết sản phẩm (Chọn Size S / M / L)
-![Chi tiết sản phẩm Café Aroma](screenshots/product.png)
+![Chi tiết sản phẩm Coffee PHP](screenshots/product.png)
 
 ### Trang đăng nhập Quản trị viên (Admin)
-![Đăng nhập Admin Café Aroma](screenshots/admin-login.png)
+![Đăng nhập Admin Coffee PHP](screenshots/admin-login.png)
 
 ---
 

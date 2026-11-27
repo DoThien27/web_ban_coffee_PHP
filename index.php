@@ -1,6 +1,6 @@
 <?php
 $pageTitle = 'Trang chủ';
-$pageDesc  = 'Café Aroma - Hương vị đích thực, không gian ấm cúng.';
+$pageDesc  = 'Coffee PHP - Hương vị đích thực, không gian ấm cúng.';
 require_once 'config/config.php';
 require_once 'config/session.php';
 require_once 'includes/functions.php';
@@ -66,7 +66,7 @@ include 'includes/navbar.php';
             <div class="col-lg-6 d-none d-lg-block">
                 <div class="hero-visual-card">
                     <img src="<?= BASE_URL ?>/assets/images/hero-coffee.png"
-                         alt="Cà phê Aroma"
+                         alt="Coffee PHP"
                          class="hero-visual-img"
                          onerror="this.src='https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=600&h=660&fit=crop'">
                     <div class="hero-floating-pill">
@@ -90,7 +90,7 @@ include 'includes/navbar.php';
         <div class="text-center mb-5 reveal from-bottom">
             <span class="section-eyebrow">Signature Selection</span>
             <h2 class="section-title">Sản Phẩm Nổi Bật</h2>
-            <p class="section-subtitle">Những thức uống được khách hàng yêu thích nhất tại Café Aroma</p>
+            <p class="section-subtitle">Những thức uống được khách hàng yêu thích nhất tại Coffee PHP</p>
         </div>
         <div class="row g-4">
             <?php foreach ($featured as $i => $p): ?>
@@ -170,7 +170,7 @@ include 'includes/navbar.php';
             $whys = [
                 ['bi-award', '#C88A36', 'Nguyên liệu Premium', 'Hạt cà phê được tuyển chọn từ các vùng nổi tiếng ở Tây Nguyên và châu Á.'],
                 ['bi-lightning-fill', '#0284C7', 'Phục vụ nhanh chóng', 'Đơn hàng được chuẩn bị trong 15 phút, giao tận nơi trong 30 phút.'],
-                ['bi-heart-fill', '#E11D48', 'Được yêu thích', 'Hơn 10,000 khách hàng thân thiết tin tưởng và yêu mến Café Aroma.'],
+                ['bi-heart-fill', '#E11D48', 'Được yêu thích', 'Hơn 10,000 khách hàng thân thiết tin tưởng và yêu mến Coffee PHP.'],
                 ['bi-truck', '#059669', 'Giao hàng miễn phí', 'Miễn phí giao hàng cho đơn từ 100,000đ trong bán kính 5km.'],
             ];
             foreach ($whys as $i => $w): ?>

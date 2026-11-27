@@ -11,7 +11,7 @@ define('DB_NAME', 'cafe-shop');
 // App Configuration
 // ====================================================
 define('BASE_URL', 'http://localhost:8080/cafe-shop');
-define('SITE_NAME', 'Café Aroma');
+define('SITE_NAME', 'Coffee PHP');
 define('UPLOAD_DIR', __DIR__ . '/../uploads/');
 define('UPLOAD_URL', BASE_URL . '/uploads/');
 define('DEFAULT_IMAGE', BASE_URL . '/assets/images/default.jpg');
