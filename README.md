@@ -1,140 +1,107 @@
-# 🚀 Hướng Dẫn Cài Đặt Café Aroma
+# ☕ Café Aroma — Website Bán Cà Phê (PHP & MySQL)
 
-Ứng dụng web bán cà phê hoàn chỉnh bằng PHP thuần + MySQL, chạy trên Laragon.
-
----
-
-## ✅ Bước 1: Chuẩn bị thư mục
-
-Copy thư mục `cafe-shop` vào thư mục web của Laragon:
-```
-C:\laragon\www\cafe-shop\
-```
+Ứng dụng web thương mại điện tử bán cà phê, trà và bánh ngọt xây dựng bằng **PHP thuần + MySQL (PDO)** với giao diện hiện đại theo phong cách **Modern Artisanal Roastery**.
 
 ---
 
-## ✅ Bước 2: Import Database
+## 📸 Giao diện ứng dụng
 
-1. Mở **Laragon** → bật **Start All** (Apache + MySQL)
-2. Vào **phpMyAdmin**: [http://localhost/phpmyadmin](http://localhost/phpmyadmin)
-3. Click **Import** (hoặc tạo database mới tên `coffee_shop` trước)
-4. Chọn file `database.sql` trong thư mục project → **Go**
+### Trang chủ
+![Trang chủ Café Aroma](screenshots/home.png)
 
-Database sẽ tạo:
-- Bảng: `users`, `admins`, `categories`, `products`, `orders`, `order_items`
-- Dữ liệu mẫu: 5 danh mục, 17 sản phẩm
-- 1 tài khoản admin: `admin` / `admin123`
+### Thực đơn & Bộ lọc sản phẩm
+![Thực đơn Café Aroma](screenshots/menu.png)
+
+### Chi tiết sản phẩm (Chọn Size S / M / L)
+![Chi tiết sản phẩm Café Aroma](screenshots/product.png)
+
+### Trang đăng nhập Quản trị viên (Admin)
+![Đăng nhập Admin Café Aroma](screenshots/admin-login.png)
 
 ---
 
-## ✅ Bước 3: Kiểm tra cấu hình
+## 🛠️ Công nghệ sử dụng
 
-Mở file `config/config.php` và kiểm tra:
+- **Backend:** PHP 8.2+ (PDO, Session-based Auth & Cart)
+- **Database:** MySQL / MariaDB (`utf8mb4_unicode_ci`)
+- **Frontend:** HTML5, CSS3 (Custom Design System), JavaScript (AJAX Cart & Search), Bootstrap 5.3, Bootstrap Icons
+- **Typography:** `Fraunces` & `Plus Jakarta Sans`
+
+---
+
+## 🚀 Hướng dẫn cài đặt & chạy dự án
+
+### 1. Import cơ sở dữ liệu
+1. Mở **XAMPP** hoặc **Laragon** và khởi động **MySQL** (và **Apache** nếu chạy qua `htdocs`/`www`).
+2. Import file `database.sql` thông qua **phpMyAdmin** hoặc dòng lệnh MySQL:
+   ```bash
+   mysql -u root < database.sql
+   ```
+   File `database.sql` sẽ tự tạo database `cafe-shop` cùng các bảng:
+   - `admins`, `users`, `categories`, `products`, `orders`, `order_items`
+   - Dữ liệu mẫu: **5 danh mục**, **17 sản phẩm** và **1 tài khoản admin**.
+
+### 2. Kiểm tra cấu hình (`config/config.php`)
 ```php
 define('DB_HOST', 'localhost');
-define('DB_USER', 'root');       // Laragon mặc định
-define('DB_PASS', '');           // Laragon mặc định để trống
-define('DB_NAME', 'coffee_shop');
-define('BASE_URL', 'http://localhost/cafe-shop');
+define('DB_USER', 'root');
+define('DB_PASS', '');
+define('DB_NAME', 'cafe-shop');
+define('BASE_URL', 'http://localhost:8080/cafe-shop');
 ```
 
-> ⚠️ Nếu URL khác, sửa `BASE_URL` cho đúng.
+### 3. Chạy ứng dụng
+- **Cách 1 (PHP Built-in Server):** Chạy lệnh tại thư mục cha của `cafe-shop`:
+  ```bash
+  php -S localhost:8080
+  ```
+- **Cách 2 (XAMPP / Laragon):** Đặt thư mục `cafe-shop` vào `htdocs/` hoặc `www/` và cập nhật lại `BASE_URL` cho khớp cổng Apache.
 
 ---
 
-## ✅ Bước 4: Truy cập ứng dụng
+## 🔗 Đường dẫn truy cập
 
 | Trang | URL |
-|-------|-----|
-| 🏠 Trang chủ | [http://localhost/cafe-shop/](http://localhost/cafe-shop/) |
-| 📋 Thực đơn | [http://localhost/cafe-shop/menu.php](http://localhost/cafe-shop/menu.php) |
-| 🛒 Giỏ hàng | [http://localhost/cafe-shop/cart.php](http://localhost/cafe-shop/cart.php) |
-| 🔐 Đăng nhập | [http://localhost/cafe-shop/login.php](http://localhost/cafe-shop/login.php) |
-| 👤 Đăng ký | [http://localhost/cafe-shop/register.php](http://localhost/cafe-shop/register.php) |
-| ⚙️ Admin | [http://localhost/cafe-shop/admin/login.php](http://localhost/cafe-shop/admin/login.php) |
+|---|---|
+| 🏠 Trang chủ | `http://localhost:8080/cafe-shop/index.php` |
+| 📋 Thực đơn | `http://localhost:8080/cafe-shop/menu.php` |
+| 🛒 Giỏ hàng | `http://localhost:8080/cafe-shop/cart.php` |
+| 🔐 Đăng nhập / Đăng ký | `http://localhost:8080/cafe-shop/login.php` · `register.php` |
+| ⚙️ Quản trị (Admin) | `http://localhost:8080/cafe-shop/admin/login.php` |
+
+- **Tài khoản Admin mặc định:** `admin` / `admin123`
 
 ---
 
-## ✅ Bước 5: Đăng nhập Admin
-
-- **URL:** `http://localhost/cafe-shop/admin/login.php`
-- **Tài khoản:** `admin`
-- **Mật khẩu:** `admin123`
-
----
-
-## 📁 Cấu trúc Project
-
-```
-cafe-shop/
-├── 📄 database.sql              ← Import vào phpMyAdmin
-├── 📄 index.php                 ← Trang chủ
-├── 📄 menu.php                  ← Thực đơn
-├── 📄 product.php               ← Chi tiết sản phẩm
-├── 📄 cart.php                  ← Giỏ hàng
-├── 📄 cart-action.php           ← Xử lý giỏ hàng
-├── 📄 checkout.php              ← Thanh toán
-├── 📄 order-success.php         ← Đặt hàng thành công
-├── 📄 login.php / register.php  ← Đăng nhập / Đăng ký
-├── 📄 logout.php / profile.php  ← Đăng xuất / Hồ sơ
-│
-├── 📁 config/
-│   ├── config.php              ← Kết nối DB, hằng số
-│   └── session.php             ← Quản lý session
-│
-├── 📁 includes/
-│   ├── functions.php           ← Hàm dùng chung
-│   ├── header.php              ← HTML head
-│   ├── navbar.php              ← Thanh điều hướng
-│   └── footer.php              ← Footer
-│
-├── 📁 assets/
-│   ├── css/style.css           ← CSS tùy chỉnh
-│   └── js/main.js              ← JavaScript
-│
-├── 📁 uploads/                 ← Ảnh sản phẩm upload
-│
-└── 📁 admin/                   ← Trang quản trị
-    ├── login.php               ← Đăng nhập admin
-    ├── logout.php
-    ├── index.php               ← Dashboard
-    ├── categories.php          ← Quản lý danh mục
-    ├── products.php            ← Quản lý sản phẩm
-    ├── orders.php              ← Quản lý đơn hàng
-    ├── orders-detail.php       ← Chi tiết đơn hàng
-    ├── users.php               ← Quản lý khách hàng
-    ├── includes/
-    │   └── admin-bootstrap.php ← Layout admin
-    └── assets/css/admin.css    ← CSS admin
-```
-
----
-
-## 🛠️ Tính năng đã hoàn thiện
+## ✨ Tính năng chính
 
 ### Khách hàng
-- ✅ Trang chủ với hero banner, sản phẩm nổi bật, danh mục, khuyến mãi
-- ✅ Thực đơn lọc theo danh mục, tìm kiếm sản phẩm
-- ✅ Chi tiết sản phẩm, chọn size S/M/L (giá tự động thay đổi)
-- ✅ Giỏ hàng với AJAX cập nhật, xóa sản phẩm
-- ✅ Thanh toán với form đầy đủ, chọn tiền mặt / chuyển khoản
-- ✅ Đăng ký / Đăng nhập / Đăng xuất
-- ✅ Hồ sơ khách hàng + lịch sử đơn hàng
+- **Trang chủ & Thực đơn:** Lọc theo danh mục, tìm kiếm trực tiếp theo tên món.
+- **Chi tiết sản phẩm:** Chọn kích cỡ **S (-15%) / M (Chuẩn) / L (+20%)** với giá tự động cập nhật theo size.
+- **Giỏ hàng AJAX:** Thêm sản phẩm nhanh, tăng/giảm số lượng và xóa món không cần tải lại trang.
+- **Thanh toán & Tài khoản:** Hỗ trợ thanh toán tiền mặt hoặc chuyển khoản, đăng ký/đăng nhập, xem hồ sơ và lịch sử đơn hàng.
 
-### Admin
-- ✅ Dashboard thống kê tổng quan
-- ✅ CRUD Danh mục (thêm/sửa/xóa)
-- ✅ CRUD Sản phẩm với upload ảnh
-- ✅ Quản lý đơn hàng, cập nhật trạng thái
-- ✅ Quản lý khách hàng
+### Quản trị viên (Admin)
+- **Dashboard:** Thống kê đơn hàng, doanh thu hôm nay / tổng doanh thu, sản phẩm, khách hàng và biểu đồ doanh thu 7 ngày.
+- **Quản lý Danh mục & Sản phẩm:** Thêm, sửa, xóa kèm upload hình ảnh.
+- **Quản lý Đơn hàng & Khách hàng:** Xem chi tiết đơn hàng và cập nhật trạng thái xử lý.
 
 ---
 
-## ❓ Lỗi thường gặp
+## 📁 Cấu trúc thư mục
 
-| Lỗi | Giải pháp |
-|-----|-----------|
-| Không kết nối được DB | Kiểm tra Laragon đang chạy MySQL và DB đã import |
-| Trang trắng | Bật `display_errors` trong php.ini hoặc xem error log |
-| Ảnh không hiện | Thư mục `uploads/` cần quyền ghi (chmod 755) |
-| Lỗi 404 | Kiểm tra `BASE_URL` trong `config/config.php` |
+```text
+cafe-shop/
+├── admin/                  # Trang quản trị (Dashboard, CRUD sản phẩm/danh mục/đơn hàng/khách hàng)
+├── assets/
+│   ├── css/style.css       # Giao diện chính
+│   └── js/main.js          # AJAX giỏ hàng, tìm kiếm, hiệu ứng
+├── config/
+│   ├── config.php          # Kết nối PDO & hằng số cấu hình
+│   └── session.php         # Khởi tạo session
+├── includes/               # Header, Navbar, Footer & Helper functions
+├── screenshots/            # Ảnh chụp giao diện minh họa
+├── uploads/                # Thư mục lưu ảnh sản phẩm upload
+├── database.sql            # Schema & dữ liệu mẫu MySQL
+└── *.php                   # Các trang khách hàng (index, menu, product, cart, checkout, auth, profile)
+```
